@@ -1,0 +1,59 @@
+# =============================================================================
+# pyproject.toml — uv 项目元配置
+# -----------------------------------------------------------------------------
+# 本文件定义：
+#   1. Python 版本约束（3.11，与 spec NF1 对齐）
+#   2. 生产依赖（fastapi / sqlalchemy / redis / deepagents 等）
+#   3. 开发依赖（pytest / ruff）
+# 启动方式：uv run uvicorn app.main:app --reload
+# =============================================================================
+
+[project]
+name = "deepagents-learning"
+version = "0.1.0"
+description = "FastAPI 宿主平台 + DeepAgents 学习主线骨架"
+requires-python = ">=3.11,<3.12"
+
+dependencies = [
+    # ---- Web 框架 ----
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic[email]>=2.7",
+    "pydantic-settings>=2.4",
+
+    # ---- 数据库（MySQL + SQLAlchemy 2.0 async） ----
+    "sqlalchemy[asyncio]>=2.0",
+    "aiomysql>=0.2",
+    "alembic>=1.13",
+
+    # ---- Redis ----
+    "redis[hiredis]>=5.0",
+
+    # ---- 认证 ----
+    "python-jose[cryptography]>=3.3",
+    "passlib>=1.7.4",          # 用 pbkdf2_sha256 而非 bcrypt，避开二进制兼容坑
+
+    # ---- LLM / DeepAgents ----
+    "deepagents>=0.1",
+    "langchain-openai>=0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+]
+
+# =============================================================================
+# uv 工作区配置：把 src/ 加入 Python 路径，让 `import app.xxx` 直接生效
+# =============================================================================
+[tool.hatch.build.targets.wheel]
+packages = ["src/app", "demos"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

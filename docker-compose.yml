@@ -1,0 +1,38 @@
+# =============================================================================
+# docker-compose.yml — 本地 MySQL + Redis 备选启动
+# -----------------------------------------------------------------------------
+# 用法：
+#   docker compose up -d        # 起服务
+#   docker compose down         # 停服务
+#   docker compose down -v      # 停服务并清数据卷
+# 若已本地原生安装 MySQL/Redis，可不跑这个文件。
+# =============================================================================
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: deepagents-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: deepagents
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  redis:
+    image: redis:7-alpine
+    container_name: deepagents-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mysql_data:
+  redis_data:

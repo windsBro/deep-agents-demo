@@ -31,6 +31,8 @@ def build_chat_model() -> ChatOpenAI:
         model=settings.openai_model,
         api_key=settings.openai_api_key,
         base_url=settings.openai_base_url,
-        temperature=0.0,           # 学习项目： deterministic，便于对照
+        # 注意：kimi-k3.1-pro / deepseek-v4 等模型强制 temperature=1
+        # 如果换其他模型（如 deepseek-chat 官方版），可以改回 0.0
+        temperature=1.0,
         timeout=60,
     )

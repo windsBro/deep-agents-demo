@@ -22,7 +22,9 @@ from fastapi import APIRouter
 # 只放已经实现的 demo
 DEMO_REGISTRY: list[tuple[str, str]] = [
     ("00", "demos.demo_00_hello.router"),
-    # "01", "demos.demo_01_todo.router",   ← Task 7 之后再加
+    ("01", "demos.demo_01_todo.router"),
+    ("02", "demos.demo_02_filesystem.router"),
+    ("03", "demos.demo_03_subagents.router"),
 ]
 
 

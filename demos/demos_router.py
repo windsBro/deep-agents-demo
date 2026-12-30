@@ -25,6 +25,9 @@ DEMO_REGISTRY: list[tuple[str, str]] = [
     ("01", "demos.demo_01_todo.router"),
     ("02", "demos.demo_02_filesystem.router"),
     ("03", "demos.demo_03_subagents.router"),
+    ("04", "demos.demo_04_context_mgmt.router"),
+    ("05", "demos.demo_05_shell.router"),
+    ("06", "demos.demo_06_human_in_loop.router"),
 ]
 
 

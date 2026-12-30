@@ -28,6 +28,8 @@ DEMO_REGISTRY: list[tuple[str, str]] = [
     ("04", "demos.demo_04_context_mgmt.router"),
     ("05", "demos.demo_05_shell.router"),
     ("06", "demos.demo_06_human_in_loop.router"),
+    ("07", "demos.demo_07_skills.router"),
+    ("08", "demos.demo_08_memory.router"),
 ]
 
 
